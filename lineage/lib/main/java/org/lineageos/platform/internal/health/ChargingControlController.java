@@ -436,7 +436,9 @@ public class ChargingControlController extends LineageHealthFeature {
 
         if (mode == MODE_LIMIT) {
             if (mCurrentProvider.update(mBatteryPct, limit) && mIsPowerConnected) {
-                mChargingNotification.post(limit, mBatteryPct >= limit);
+                final boolean done = mCurrentProvider == mToggle
+                        ? mToggle.isLimitSet() : mBatteryPct >= limit;
+                mChargingNotification.post(limit, done);
             } else {
                 mChargingNotification.cancel();
             }
