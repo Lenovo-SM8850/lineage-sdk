@@ -248,6 +248,10 @@ public class Toggle extends ChargingControlProvider {
         pw.println("  mChargeLimitMargin: " + mChargingLimitMargin);
     }
 
+    public boolean isLimitSet() {
+        return mIsLimitSet;
+    }
+
     private boolean shouldStopCharging(float currentPct, int targetPct) {
         if (mIsLimitSet) {
             return currentPct >= targetPct - mChargingLimitMargin;
