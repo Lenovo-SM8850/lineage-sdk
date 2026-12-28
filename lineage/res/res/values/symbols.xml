@@ -209,4 +209,38 @@
 
     <!-- Advanced rotation settings -->
     <java-symbol type="bool" name="config_enableAdvancedRotationSettings" />
+
+    <!-- Actions of keys and gestures -->
+    <java-symbol type="string" name="key_action_nothing" />
+    <java-symbol type="string" name="key_action_menu" />
+    <java-symbol type="string" name="key_action_app_switch" />
+    <java-symbol type="string" name="key_action_search" />
+    <java-symbol type="string" name="key_action_voice_search" />
+    <java-symbol type="string" name="key_action_in_app_search" />
+    <java-symbol type="string" name="key_action_launch_camera" />
+    <java-symbol type="string" name="key_action_sleep" />
+    <java-symbol type="string" name="key_action_last_app" />
+    <java-symbol type="string" name="key_action_split_screen" />
+    <java-symbol type="string" name="key_action_kill_app" />
+    <java-symbol type="string" name="key_action_play_pause_music" />
+    <java-symbol type="string" name="key_action_screenshot" />
+    <java-symbol type="string" name="key_action_partial_screenshot" />
+    <java-symbol type="string" name="key_action_cycle_ringer_mode" />
+    <java-symbol type="string" name="key_action_torch" />
+    <java-symbol type="string" name="key_action_volume_panel" />
+    <java-symbol type="string" name="key_action_clear_all_notifications" />
+    <java-symbol type="string" name="key_action_notifications" />
+    <java-symbol type="string" name="key_action_qs_panel" />
+    <java-symbol type="string" name="key_action_power_menu" />
+    <java-symbol type="string" name="key_action_contextual_search" />
+    <java-symbol type="string" name="key_action_silence_call" />
+    <java-symbol type="string" name="key_action_launch_app" />
+    <java-symbol type="string" name="key_action_floating_window" />
+    <java-symbol type="string" name="key_action_home" />
+    <java-symbol type="string" name="key_action_back" />
+    <java-symbol type="string" name="key_action_all_apps" />
+    <java-symbol type="string" name="key_action_app_search" />
+    <java-symbol type="string" name="key_action_clear_recent_apps" />
+    <java-symbol type="string" name="key_action_desktop_windowing" />
+    <java-symbol type="string" name="key_action_auto_rotate" />
 </resources>

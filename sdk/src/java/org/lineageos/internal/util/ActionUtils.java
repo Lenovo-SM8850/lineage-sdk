@@ -154,13 +154,16 @@ public class ActionUtils {
         return null;
     }
 
-    private static String resolveCurrentLauncherPackage(Context context, int userId) {
+    /**
+     * @return the package of the current home app, or {@code null} when none is chosen.
+     */
+    public static String resolveCurrentLauncherPackage(Context context, int userId) {
         final Intent launcherIntent = new Intent(Intent.ACTION_MAIN)
                 .addCategory(Intent.CATEGORY_HOME);
         final PackageManager pm = context.getPackageManager();
         final ResolveInfo launcherInfo = pm.resolveActivityAsUser(launcherIntent, 0, userId);
 
-        if (launcherInfo.activityInfo != null &&
+        if (launcherInfo != null && launcherInfo.activityInfo != null &&
                 !launcherInfo.activityInfo.packageName.equals("android")) {
             return launcherInfo.activityInfo.packageName;
         }

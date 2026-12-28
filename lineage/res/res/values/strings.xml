@@ -139,4 +139,38 @@
     <string name="keyhandler_name_input">Input</string>
     <!-- Name of the remote key that opens the list of all installed apps [CHAR LIMIT=20] -->
     <string name="keyhandler_name_apps">Apps</string>
+
+    <!-- Actions of keys and gestures (DeviceKeysConstants.Action) -->
+    <string name="key_action_nothing">Do nothing</string>
+    <string name="key_action_menu">Open/close menu</string>
+    <string name="key_action_app_switch">Recent apps</string>
+    <string name="key_action_search">Search assistant</string>
+    <string name="key_action_voice_search">Voice search</string>
+    <string name="key_action_in_app_search">In-app search</string>
+    <string name="key_action_launch_camera">Launch camera</string>
+    <string name="key_action_sleep">Turn screen off</string>
+    <string name="key_action_last_app">Last app</string>
+    <string name="key_action_split_screen">Split screen</string>
+    <string name="key_action_kill_app">Kill app</string>
+    <string name="key_action_play_pause_music">Play/pause music</string>
+    <string name="key_action_screenshot">Take screenshot</string>
+    <string name="key_action_partial_screenshot">Take partial screenshot</string>
+    <string name="key_action_cycle_ringer_mode">Change ringer mode</string>
+    <string name="key_action_torch">Toggle flashlight</string>
+    <string name="key_action_volume_panel">Volume panel</string>
+    <string name="key_action_clear_all_notifications">Clear all notifications</string>
+    <string name="key_action_notifications">Toggle notification panel</string>
+    <string name="key_action_qs_panel">Expand quick settings</string>
+    <string name="key_action_power_menu">Power menu</string>
+    <string name="key_action_contextual_search">Circle to Search</string>
+    <string name="key_action_silence_call">Silence incoming call</string>
+    <string name="key_action_launch_app">Open app</string>
+    <string name="key_action_floating_window">Floating window</string>
+    <string name="key_action_home">Home</string>
+    <string name="key_action_back">Back</string>
+    <string name="key_action_all_apps">App drawer</string>
+    <string name="key_action_app_search">App drawer search</string>
+    <string name="key_action_clear_recent_apps">Clear recent apps</string>
+    <string name="key_action_desktop_windowing">Desktop windowing</string>
+    <string name="key_action_auto_rotate">Toggle auto-rotate</string>
 </resources>

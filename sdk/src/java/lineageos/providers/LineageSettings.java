@@ -374,8 +374,9 @@ public final class LineageSettings {
     private static final Validator sSecondsFromMidnightValidator =
             new InclusiveIntegerRangeValidator(0, 86400);
 
+    // Unknown actions are read as no action.
     private static final Validator sHardwareKeyActionvalidator =
-            new InclusiveIntegerRangeValidator(0, 24);
+            sNonNegativeIntegerValidator;
 
     private static final Validator sAlwaysTrueValidator = new Validator() {
         @Override
@@ -1110,6 +1111,14 @@ public final class LineageSettings {
          * 21 - Contextual search (Circle to Search)
          * 22 - Silence incoming call
          * 23 - Open app or app shortcut (see KEY_ACTION_LAUNCH_APP_SUFFIX)
+         * 24 - Floating window
+         * 25 - Home
+         * 26 - Back
+         * 27 - App drawer
+         * 28 - App drawer search
+         * 29 - Clear recent apps
+         * 30 - Toggle desktop windowing
+         * 31 - Toggle auto-rotate
          */
         public static final String KEY_HOME_LONG_PRESS_ACTION = "key_home_long_press_action";
 
@@ -1340,6 +1349,8 @@ public final class LineageSettings {
 
         /**
          * All key and gesture action settings that take the values of KEY_HOME_LONG_PRESS_ACTION.
+         * The status bar tap actions themselves are stored in Settings.System; only their app and
+         * shortcut are stored here.
          * @hide
          */
         public static final String[] KEY_ACTION_SETTINGS = new String[] {
@@ -1354,7 +1365,10 @@ public final class LineageSettings {
             KEY_APP_SWITCH_LONG_PRESS_ACTION,
             KEY_EDGE_LONG_SWIPE_ACTION,
             KEY_THREE_FINGERS_SWIPE_ACTION,
+            KEY_SHAKE_GESTURE_ACTION,
             KEY_QUICK_TAP_ACTION,
+            Settings.System.STATUS_BAR_DOUBLE_TAP_ACTION,
+            Settings.System.STATUS_BAR_TRIPLE_TAP_ACTION,
         };
 
         /**

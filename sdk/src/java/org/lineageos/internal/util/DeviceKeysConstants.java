@@ -14,43 +14,66 @@ public class DeviceKeysConstants {
     // Available custom actions to perform on a key press.
     // Must match values for KEY_HOME_LONG_PRESS_ACTION in:
     //   sdk/src/java/lineageos/providers/LineageSettings.java
+    // The values are stored in settings, so they must never change or be used again.
     public enum Action {
-        NOTHING,
-        MENU,
-        APP_SWITCH,
-        SEARCH,
-        VOICE_SEARCH,
-        IN_APP_SEARCH,
-        LAUNCH_CAMERA,
-        SLEEP,
-        LAST_APP,
-        SPLIT_SCREEN,
-        KILL_APP,
-        PLAY_PAUSE_MUSIC,
-        SCREENSHOT,
-        PARTIAL_SCREENSHOT,
-        CYCLE_RINGER_MODE,
-        TORCH,
-        VOLUME_PANEL,
-        CLEAR_ALL_NOTIFICATIONS,
-        NOTIFICATIONS,
-        QS_PANEL,
-        POWER_MENU,
-        CONTEXTUAL_SEARCH,
-        SILENCE_CALL,
-        LAUNCH_APP,
-        FLOATING_WINDOW;
+        NOTHING(0),
+        MENU(1),
+        APP_SWITCH(2),
+        SEARCH(3),
+        VOICE_SEARCH(4),
+        IN_APP_SEARCH(5),
+        LAUNCH_CAMERA(6),
+        SLEEP(7),
+        LAST_APP(8),
+        SPLIT_SCREEN(9),
+        KILL_APP(10),
+        PLAY_PAUSE_MUSIC(11),
+        SCREENSHOT(12),
+        PARTIAL_SCREENSHOT(13),
+        CYCLE_RINGER_MODE(14),
+        TORCH(15),
+        VOLUME_PANEL(16),
+        CLEAR_ALL_NOTIFICATIONS(17),
+        NOTIFICATIONS(18),
+        QS_PANEL(19),
+        POWER_MENU(20),
+        CONTEXTUAL_SEARCH(21),
+        SILENCE_CALL(22),
+        LAUNCH_APP(23),
+
+        // Our own. 1000 and up stays clear of the values that upstream adds.
+        FLOATING_WINDOW(1000),
+        HOME(1001),
+        BACK(1002),
+        ALL_APPS(1003),
+        APP_SEARCH(1004),
+        CLEAR_RECENT_APPS(1005),
+        DESKTOP_WINDOWING(1006),
+        AUTO_ROTATE(1007);
+
+        private final int mValue;
+
+        Action(int value) {
+            mValue = value;
+        }
+
+        /** The value for settings. The ordinal changes when an action is added in between. */
+        public int getValue() {
+            return mValue;
+        }
 
         public static Action fromIntSafe(int id) {
-            if (id < NOTHING.ordinal() || id >= Action.values().length) {
-                return NOTHING;
+            for (Action action : values()) {
+                if (action.mValue == id) {
+                    return action;
+                }
             }
-            return Action.values()[id];
+            return NOTHING;
         }
 
         public static Action fromSettings(ContentResolver cr, String setting, Action def) {
             return fromIntSafe(LineageSettings.System.getIntForUser(cr,
-                    setting, def.ordinal(), UserHandle.USER_CURRENT));
+                    setting, def.getValue(), UserHandle.USER_CURRENT));
         }
     }
 
